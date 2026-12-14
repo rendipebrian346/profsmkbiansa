@@ -1,0 +1,1360 @@
+
+```html
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMKS Bina Anak Bangsa | Mencetak Lulusan Berakhlakul Karimah</title>
+   
+    <!-- Google Fonts: Plus Jakarta Sans (Modern UI) & Playfair Display (Elegan/Editorial) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+   
+    <!-- Font Awesome 6 untuk Ikon Modern -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+   
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#1e3a8a',
+                            900: '#0f172a',
+                            950: '#090e1a',
+                        },
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(15, 23, 42, 0.08)',
+                        'card': '0 4px 20px -2px rgba(15, 23, 42, 0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS untuk Detail Estetika & Animasi Halus -->
+    <style>
+        /* Pola latar belakang halus pada hero */
+        .hero-pattern {
+            background-color: #0f172a;
+            background-image:
+                radial-gradient(at 85% 15%, rgba(30, 58, 138, 0.55) 0px, transparent 50%),
+                radial-gradient(at 15% 85%, rgba(217, 119, 6, 0.22) 0px, transparent 50%);
+        }
+
+        /* Indikator tautan navigasi aktif */
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 50%;
+            background-color: #f59e0b;
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+            border-radius: 9999px;
+        }
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+        .nav-link.active {
+            color: #d97706;
+            font-weight: 700;
+        }
+
+        /* Animasi muncul halus saat scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f8fafc;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-gold-500 selection:text-white overflow-x-hidden">
+
+    <!-- ===================================================================== -->
+    <!-- 1. NAVIGASI SISTEM INTERAKTIF & MODERN (STICKY GLASSMORPHISM)         -->
+    <!-- ===================================================================== -->
+    <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-white/90 backdrop-blur-md border-b border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+               
+                <!-- Brand & Logo Sekolah Kustom SVG -->
+                <a href="#beranda" class="flex items-center gap-3 group focus:outline-none">
+                    <!-- Logo Perisai Pendidikan SMKS Bina Anak Bangsa -->
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-navy-900 to-navy-800 p-1.5 shadow-md group-hover:scale-105 transition-transform duration-300 flex items-center justify-center border border-gold-500/40">
+                        <svg viewBox="0 0 64 64" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo SMKS Bina Anak Bangsa">
+                            <!-- Perisai Utama -->
+                            <path d="M32 4L8 14V30C8 45.5 18.2 58.6 32 62C45.8 58.6 56 45.5 56 30V14L32 4Z" fill="#0F172A" stroke="#F59E0B" stroke-width="3"/>
+                            <!-- Bintang Akhlakul Karimah -->
+                            <path d="M32 11L34.2 16.5L40 17L35.6 20.8L37 26.5L32 23.4L27 26.5L28.4 20.8L24 17L29.8 16.5L32 11Z" fill="#FBBF24"/>
+                            <!-- Buku Terbuka (Ilmu Pengetahuan) -->
+                            <path d="M18 33C22.5 31.5 27.5 32.5 32 35C36.5 32.5 41.5 31.5 46 33V45C41.5 43.5 36.5 44.5 32 47C27.5 44.5 22.5 43.5 18 45V33Z" fill="#FFFFFF"/>
+                            <path d="M32 35V47" stroke="#1E3A8A" stroke-width="2"/>
+                            <!-- Pita Emas -->
+                            <path d="M22 51H42" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-base sm:text-lg font-extrabold tracking-tight text-navy-900 leading-tight">
+                            SMKS BINA ANAK BANGSA
+                        </span>
+                        <span class="text-[11px] font-semibold uppercase tracking-widest text-gold-600">
+                            Yayasan Jayanti Bina Anak Bangsa
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Menu Navigasi Desktop -->
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-600" aria-label="Navigasi Utama">
+                    <a href="#beranda" class="nav-link active py-1 transition-colors hover:text-navy-900">Beranda</a>
+                    <a href="#profil" class="nav-link py-1 transition-colors hover:text-navy-900">Profil Sekolah</a>
+                    <a href="#jurusan" class="nav-link py-1 transition-colors hover:text-navy-900">Program Keahlian</a>
+                    <a href="#fasilitas" class="nav-link py-1 transition-colors hover:text-navy-900">Fasilitas</a>
+                    <a href="#galeri" class="nav-link py-1 transition-colors hover:text-navy-900">Galeri</a>
+                    <a href="#kontak" class="nav-link py-1 transition-colors hover:text-navy-900">Kontak</a>
+                </nav>
+
+                <!-- Tombol Aksi Cepat (PPDB) & Hamburger Mobile -->
+                <div class="flex items-center gap-3">
+                    <button onclick="openModal('modal-ppdb')" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs sm:text-sm font-semibold shadow-sm hover:shadow transition-all cursor-pointer">
+                        <i class="fa-solid fa-graduation-cap text-gold-400"></i>
+                        <span>Info PPDB</span>
+                    </button>
+
+                    <!-- Tombol Menu Mobile -->
+                    <button id="mobile-menu-btn" type="button" class="lg:hidden inline-flex items-center justify-center p-2.5 rounded-xl text-navy-900 hover:bg-slate-100 focus:outline-none transition-colors" aria-label="Buka Menu">
+                        <i id="mobile-menu-icon" class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Drawer Menu Mobile -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 shadow-xl">
+            <div class="px-4 pt-3 pb-6 space-y-1.5">
+                <a href="#beranda" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-navy-900 bg-slate-50">Beranda</a>
+                <a href="#profil" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-navy-900">Profil Sekolah</a>
+                <a href="#jurusan" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-navy-900">Program Keahlian</a>
+                <a href="#fasilitas" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-navy-900">Fasilitas Sekolah</a>
+                <a href="#galeri" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-navy-900">Galeri Kegiatan</a>
+                <a href="#kontak" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-navy-900">Kontak & Lokasi</a>
+                <div class="pt-2">
+                    <button onclick="openModal('modal-ppdb'); toggleMobileMenu();" class="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-gradient-to-r from-navy-900 to-navy-800 text-white text-sm font-semibold shadow">
+                        <i class="fa-solid fa-graduation-cap text-gold-400"></i>
+                        <span>Pendaftaran Peserta Didik Baru</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- 2. BAGIAN BERANDA (HOME): BANNER UTAMA, SAMBUTAN & PROFIL SINGKAT     -->
+    <!-- ===================================================================== -->
+    <main>
+        <section id="beranda" class="pt-20">
+            <!-- Hero Banner Utama -->
+            <div class="hero-pattern relative text-white overflow-hidden">
+                <!-- Dekorasi Cahaya Halus -->
+                <div class="absolute -top-24 -right-24 w-96 h-96 bg-gold-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute bottom-0 left-10 w-72 h-72 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28 relative z-10">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                       
+                        <!-- Konten Kiri Hero -->
+                        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm text-gold-400 text-xs sm:text-sm font-semibold">
+                                <span class="w-2 h-2 rounded-full bg-gold-400 animate-pulse"></span>
+                                <span>20 Tahun Mengabdi untuk Pendidikan (2006 – 2026)</span>
+                            </div>
+
+                            <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight tracking-tight">
+                                Mencetak Generasi <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold-400 to-amber-200">Berakhlakul Karimah</span> & Siap Kerja
+                            </h1>
+
+                            <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                                Selamat datang di portal resmi <strong class="text-white">SMKS Bina Anak Bangsa</strong>. Menghadirkan pendidikan menengah kejuruan yang terjangkau, dekat dengan masyarakat, dan relevan dengan perkembangan teknologi serta dunia usaha.
+                            </p>
+
+                            <!-- Tombol CTA Utama -->
+                            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                                <a href="#jurusan" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-gold-500 hover:bg-gold-600 text-navy-950 font-bold text-sm sm:text-base shadow-lg shadow-gold-500/25 transition-all flex items-center justify-center gap-2">
+                                    <span>Eksplorasi Jurusan</span>
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </a>
+                                <a href="#profil" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-sm sm:text-base backdrop-blur-sm transition-all flex items-center justify-center gap-2">
+                                    <i class="fa-solid fa-school text-gold-400"></i>
+                                    <span>Profil & Sejarah</span>
+                                </a>
+                            </div>
+
+                            <!-- Statistik Singkat -->
+                            <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-xl mx-auto lg:mx-0">
+                                <div>
+                                    <p class="text-2xl sm:text-3xl font-extrabold text-gold-400">2006</p>
+                                    <p class="text-xs sm:text-sm text-slate-300">Tahun Berdiri</p>
+                                </div>
+                                <div>
+                                    <p class="text-2xl sm:text-3xl font-extrabold text-white">2 Jurusan</p>
+                                    <p class="text-xs sm:text-sm text-slate-300">TJKT & MPLB</p>
+                                </div>
+                                <div>
+                                    <p class="text-2xl sm:text-3xl font-extrabold text-gold-400">20 Thn</p>
+                                    <p class="text-xs sm:text-sm text-slate-300">Dedikasi Pendidikan</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Visual Kartu Kampus Kanan Hero -->
+                        <div class="lg:col-span-5">
+                            <div class="relative rounded-3xl overflow-hidden border border-white/15 shadow-2xl bg-navy-800/50 p-2.5">
+                                <img
+                                    src="https://i.ibb.co.com/VccYS5qS/1000308310.png"
+                                    alt="Lingkungan Belajar SMKS Bina Anak Bangsa"
+                                    class="w-full h-72 sm:h-96 object-cover rounded-2xl"
+                                    onerror="this.src='https://placehold.co/800x600/1e3a8a/ffffff?text=SMKS+Bina+Anak+Bangsa'"
+                                >
+                                <!-- Badge Melayang -->
+                                <div class="absolute bottom-6 left-6 right-6 bg-navy-950/85 backdrop-blur-md border border-white/15 rounded-2xl p-4 flex items-center gap-4">
+                                    <div class="w-12 h-12 rounded-xl bg-gold-500/20 text-gold-400 flex items-center justify-center shrink-0 text-xl">
+                                        <i class="fa-solid fa-award"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs uppercase tracking-wider text-gold-400 font-semibold">NPSN: 20252618</p>
+                                        <p class="text-sm font-bold text-white">Kec. Simpenan, Kab. Sukabumi</p>
+                                        <p class="text-xs text-slate-300">Terakreditasi & Berorientasi Karakter</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sambutan Singkat Kepala Sekolah & Profil Singkat Sekolah -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+                <div class="bg-white rounded-3xl shadow-soft border border-slate-100 p-6 sm:p-10 lg:p-12 reveal">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                       
+                        <!-- Foto Pimpinan Sekolah (Kepala Sekolah) -->
+                        <div class="lg:col-span-4 flex flex-col items-center text-center">
+                            <div class="relative w-56 h-64 sm:w-64 sm:h-72 rounded-2xl overflow-hidden shadow-lg border-4 border-slate-50 ring-1 ring-slate-200 bg-slate-100">
+                                <img
+                                    src="https://i.ibb.co.com/Xx3NVZsf/IMG-20261214-WA0022.jpg"
+                                    alt="Kepala Sekolah SMKS Bina Anak Bangsa - Muhammad Maulana, S.Kom."
+                                    class="w-full h-full object-cover object-top"
+                                    onerror="this.src='https://placehold.co/500x600/0f172a/fbbf24?text=Kepala+Sekolah'"
+                                >
+                                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-950 via-navy-950/70 to-transparent p-4 text-white">
+                                    <p class="font-bold text-sm sm:text-base">Muhammad Maulana, S.Kom.</p>
+                                    <p class="text-xs text-gold-400 font-medium">Kepala Sekolah</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Teks Sambutan & Profil Singkat -->
+                        <div class="lg:col-span-8 space-y-5">
+                            <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-gold-600">
+                                <span class="w-8 h-0.5 bg-gold-500"></span>
+                                <span>Sambutan Kepala Sekolah</span>
+                            </div>
+
+                            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy-900 leading-snug">
+                                Assalamu’alaikum Warahmatullahi Wabarakatuh
+                            </h2>
+
+                            <div class="space-y-4 text-slate-600 text-sm sm:text-base leading-relaxed">
+                                <p>
+                                    Puji syukur ke hadirat Allah SWT atas segala limpahan rahmat dan karunia-Nya. Selama dua dekade sejak berdiri pada tahun 2006 di bawah naungan <strong>Yayasan Jayanti Bina Anak Bangsa</strong>, SMKS Bina Anak Bangsa terus berkomitmen menghadirkan layanan pendidikan kejuruan yang dekat, terjangkau, dan bermutu bagi masyarakat Simpenan dan sekitarnya.
+                                </p>
+                                <p>
+                                    Melalui pembinaan karakter religius yang berlandaskan visi mencetak lulusan <strong class="text-navy-900">berakhlakul karimah</strong> serta penguatan kompetensi praktis di bidang <em>Teknik Jaringan Komputer dan Telekomunikasi (TJKT)</em> maupun <em>Manajemen Perkantoran dan Layanan Bisnis (MPLB)</em>, kami membekali setiap peserta didik agar siap terjun ke dunia kerja, berwirausaha, maupun melanjutkan pendidikan ke jenjang yang lebih tinggi.
+                                </p>
+                            </div>
+
+                            <!-- Profil Singkat Highlight Box -->
+                            <div class="pt-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                <div>
+                                    <p class="font-serif italic text-xl text-navy-900">Muhammad Maulana, S.Kom.</p>
+                                    <p class="text-xs text-slate-500">Kepala SMKS Bina Anak Bangsa — Kab. Sukabumi</p>
+                                </div>
+                                <a href="#profil" class="inline-flex items-center gap-2 text-sm font-bold text-navy-800 hover:text-gold-600 transition-colors">
+                                    <span>Baca Sejarah Lengkap</span>
+                                    <i class="fa-solid fa-chevron-right text-xs"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- 3. BAGIAN PROFIL SEKOLAH: SEJARAH, IDENTITAS, VISI MISI & PIMPINAN     -->
+        <!-- ===================================================================== -->
+        <section id="profil" class="py-16 sm:py-24 bg-white border-y border-slate-200/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+               
+                <!-- Header Section -->
+                <div class="text-center max-w-3xl mx-auto space-y-3 reveal">
+                    <span class="text-xs font-bold uppercase tracking-widest text-gold-600">Mengenal Lebih Dekat</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900">Profil SMKS Bina Anak Bangsa</h2>
+                    <p class="text-slate-600 text-sm sm:text-base">
+                        Perjalanan 20 tahun dedikasi dalam pemerataan akses pendidikan menengah kejuruan yang unggul dan berkarakter.
+                    </p>
+                </div>
+
+                <!-- Grid Sejarah Sekolah & Identitas Sekolah -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start reveal">
+                   
+                    <!-- Kolom Kiri: Sejarah Singkat Sekolah (Sesuai Data Wajib) -->
+                    <div class="lg:col-span-7 bg-slate-50 rounded-3xl p-6 sm:p-9 border border-slate-200/80 space-y-5">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center text-lg shrink-0">
+                                <i class="fa-solid fa-landmark"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-navy-900">Sejarah Singkat Sekolah</h3>
+                                <p class="text-xs text-slate-500">Berdiri Sejak Tahun 2006 • Yayasan Jayanti Bina Anak Bangsa</p>
+                            </div>
+                        </div>
+
+                        <div class="prose prose-slate max-w-none text-slate-700 text-sm sm:text-base leading-relaxed space-y-4">
+                            <p class="p-5 bg-white rounded-2xl border-l-4 border-gold-500 shadow-card text-slate-700 leading-relaxed">
+                                “Berawal dari kondisi masyarakat yang membutuhkan akses pendidikan tingkat menengah atas dengan akses dekat dan biaya terjangkau, maka didirikanlah <strong>SMK Bina Anak Bangsa</strong> sebagai solusi untuk tercapainya pemeratan pendidikan menengah atas. SMK Bina Anak Bangsa berada dalam naungan <strong>Yayasan Jayanti Bina Anak Bangsa</strong>. SMK Bina Anak Bangsa berdiri sejak tahun <strong>2006</strong>. SMK Bina Anak Bangsa memiliki dua program keahlian yaitu: <strong>Teknik Jaringan Komputer dan Telekomunikasi</strong> serta <strong>Manajemen Perkantoran dan Layanan Bisnis</strong>. Selama 20 tahun kami berperan dalam memfasilitasi pendidikan, kami bertekad untuk terus bertumbuh, berkembang dan matang.”
+                            </p>
+                        </div>
+
+                        <!-- Tonggak Perjalanan Singkat -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+                            <div class="bg-white p-4 rounded-2xl border border-slate-100">
+                                <span class="text-xs font-bold text-gold-600">2006</span>
+                                <p class="text-sm font-bold text-navy-900 mt-0.5">Pendirian Sekolah</p>
+                                <p class="text-xs text-slate-500 mt-1">Solusi pendidikan dekat & terjangkau bagi masyarakat.</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-2xl border border-slate-100">
+                                <span class="text-xs font-bold text-gold-600">2 Keahlian</span>
+                                <p class="text-sm font-bold text-navy-900 mt-0.5">Fokus Kompetensi</p>
+                                <p class="text-xs text-slate-500 mt-1">Pengembangan jurusan TJKT & MPLB sesuai kebutuhan industri.</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-2xl border border-slate-100">
+                                <span class="text-xs font-bold text-gold-600">20 Tahun</span>
+                                <p class="text-sm font-bold text-navy-900 mt-0.5">Bertumbuh & Matang</p>
+                                <p class="text-xs text-slate-500 mt-1">Terus berinovasi dalam mutu pembelajaran dan karakter.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kolom Kanan: Tabel Identitas Sekolah -->
+                    <div class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-card">
+                        <div class="flex items-center gap-3 pb-5 border-b border-slate-100">
+                            <div class="w-11 h-11 rounded-xl bg-gold-500/15 text-gold-600 flex items-center justify-center text-lg shrink-0">
+                                <i class="fa-solid fa-id-card"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-navy-900">Identitas Sekolah</h3>
+                                <p class="text-xs text-slate-500">Data Pokok Satuan Pendidikan</p>
+                            </div>
+                        </div>
+
+                        <dl class="divide-y divide-slate-100 text-sm mt-2">
+                            <div class="py-3 flex justify-between gap-4">
+                                <dt class="text-slate-500 font-medium">Nama Sekolah</dt>
+                                <dd class="font-bold text-navy-900 text-right">SMKS Bina Anak Bangsa</dd>
+                            </div>
+                            <div class="py-3 flex justify-between gap-4">
+                                <dt class="text-slate-500 font-medium">NPSN</dt>
+                                <dd class="font-bold text-navy-900 text-right">20252618</dd>
+                            </div>
+                            <div class="py-3 flex justify-between gap-4">
+                                <dt class="text-slate-500 font-medium">Tahun Berdiri</dt>
+                                <dd class="font-semibold text-slate-800 text-right">2006</dd>
+                            </div>
+                            <div class="py-3 flex justify-between gap-4">
+                                <dt class="text-slate-500 font-medium">Yayasan Naungan</dt>
+                                <dd class="font-semibold text-slate-800 text-right">Yayasan Jayanti Bina Anak Bangsa</dd>
+                            </div>
+                            <div class="py-3 flex justify-between gap-4">
+                                <dt class="text-slate-500 font-medium">Kepala Sekolah</dt>
+                                <dd class="font-semibold text-slate-800 text-right">Muhammad Maulana, S.Kom.</dd>
+                            </div>
+                            <div class="py-3 flex justify-between gap-4">
+                                <dt class="text-slate-500 font-medium">Program Keahlian</dt>
+                                <dd class="font-semibold text-slate-800 text-right">TJKT & MPLB</dd>
+                            </div>
+                            <div class="py-3 flex flex-col gap-1">
+                                <dt class="text-slate-500 font-medium">Alamat Lengkap</dt>
+                                <dd class="font-semibold text-slate-800 leading-snug">
+                                    Jl. Desa Kertajaya-Cihaur, Rt.006 Rw.002 Des. Kertajaya, Kec. Simpenan, Kab. Sukabumi, Jawa Barat
+                                </dd>
+                            </div>
+                            <div class="py-3 flex justify-between gap-4">
+                                <dt class="text-slate-500 font-medium">Website Resmi</dt>
+                                <dd class="text-right">
+                                    <a href="https://smkbiansa.com/" target="_blank" rel="noopener noreferrer" class="font-bold text-gold-600 hover:underline">
+                                        smkbiansa.com <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                    </a>
+                                </dd>
+                            </div>
+                        </dl>
+                    </div>
+                </div>
+
+                <!-- Visi dan Misi Sekolah -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 reveal">
+                    <!-- Kartu VISI -->
+                    <div class="lg:col-span-5 bg-gradient-to-br from-navy-900 to-navy-800 text-white rounded-3xl p-8 sm:p-10 shadow-xl relative overflow-hidden flex flex-col justify-between">
+                        <div class="absolute -right-8 -bottom-8 text-white/5 text-9xl pointer-events-none">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <div class="space-y-4 relative z-10">
+                            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/20 text-gold-400 text-xs font-bold uppercase tracking-wider">
+                                <i class="fa-solid fa-bullseye"></i> Visi Sekolah
+                            </span>
+                            <blockquote class="font-serif text-2xl sm:text-3xl font-bold leading-snug text-white">
+                                “Menghasilkan lulusan <span class="text-gold-400">berakhlakul karimah</span>, kompeten di bidang keahliannya, mandiri, serta mampu bersaing di dunia kerja maupun wirausaha.”
+                            </blockquote>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-300 pt-6 border-t border-white/15 relative z-10">
+                            Landasan utama seluruh proses pendidikan dan pembinaan karakter di SMKS Bina Anak Bangsa.
+                        </p>
+                    </div>
+
+                    <!-- Kartu MISI -->
+                    <div class="lg:col-span-7 bg-slate-50 rounded-3xl p-8 sm:p-10 border border-slate-200/80 space-y-6">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center">
+                                <i class="fa-solid fa-list-check"></i>
+                            </div>
+                            <h3 class="text-xl sm:text-2xl font-bold text-navy-900">Misi Sekolah</h3>
+                        </div>
+
+                        <ul class="space-y-4">
+                            <li class="flex items-start gap-4 bg-white p-4 rounded-2xl border border-slate-100 shadow-sm">
+                                <span class="w-7 h-7 rounded-lg bg-gold-500 text-navy-950 font-bold text-sm flex items-center justify-center shrink-0 mt-0.5">1</span>
+                                <p class="text-slate-700 text-sm sm:text-base">
+                                    Menanamkan nilai-nilai keimanan, ketakwaan, kejujuran, dan <strong>akhlakul karimah</strong> dalam setiap aktivitas pembelajaran dan kehidupan sehari-hari.
+                                </p>
+                            </li>
+                            <li class="flex items-start gap-4 bg-white p-4 rounded-2xl border border-slate-100 shadow-sm">
+                                <span class="w-7 h-7 rounded-lg bg-gold-500 text-navy-950 font-bold text-sm flex items-center justify-center shrink-0 mt-0.5">2</span>
+                                <p class="text-slate-700 text-sm sm:text-base">
+                                    Menyelenggarakan pendidikan kejuruan berbasis praktik teknologi informasi dan manajemen perkantoran yang selaras dengan kebutuhan dunia usaha dan dunia industri (DUDI).
+                                </p>
+                            </li>
+                            <li class="flex items-start gap-4 bg-white p-4 rounded-2xl border border-slate-100 shadow-sm">
+                                <span class="w-7 h-7 rounded-lg bg-gold-500 text-navy-950 font-bold text-sm flex items-center justify-center shrink-0 mt-0.5">3</span>
+                                <p class="text-slate-700 text-sm sm:text-base">
+                                    Mengembangkan potensi, kedisiplinan, jiwa kepemimpinan, dan kemandirian peserta didik melalui kegiatan ekstrakurikuler yang positif.
+                                </p>
+                            </li>
+                            <li class="flex items-start gap-4 bg-white p-4 rounded-2xl border border-slate-100 shadow-sm">
+                                <span class="w-7 h-7 rounded-lg bg-gold-500 text-navy-950 font-bold text-sm flex items-center justify-center shrink-0 mt-0.5">4</span>
+                                <p class="text-slate-700 text-sm sm:text-base">
+                                    Memperluas pemerataan akses pendidikan menengah kejuruan yang dekat, terjangkau, dan berkualitas bagi seluruh lapisan masyarakat.
+                                </p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Jajaran Pimpinan & Manajemen Sekolah -->
+                <div class="space-y-8 pt-4 reveal">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200 pb-4">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-gold-600">Struktur Manajemen</span>
+                            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-navy-900 mt-1">Pimpinan & Wakil Kepala Sekolah</h3>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-500">Tim pengelola pendidikan SMKS Bina Anak Bangsa</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <!-- Card Pimpinan 1 -->
+                        <div class="bg-slate-50 hover:bg-white rounded-2xl p-5 border border-slate-200/80 hover:shadow-soft transition-all flex items-center gap-4">
+                            <img src="https://i.ibb.co.com/pjpQMdfn/IMG-99809493-ac56-4af8-a96f-01560346b76b.png" alt="Muhammad Maulana, S.Kom." class="w-16 h-16 rounded-2xl object-cover object-top shrink-0 border-2 border-gold-400">
+                            <div>
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-gold-600">Kepala Sekolah</span>
+                                <h4 class="font-bold text-navy-900 text-sm">Muhammad Maulana, S.Kom.</h4>
+                            </div>
+                        </div>
+
+                        <!-- Card Pimpinan 2 -->
+                        <div class="bg-slate-50 hover:bg-white rounded-2xl p-5 border border-slate-200/80 hover:shadow-soft transition-all flex items-center gap-4">
+                            <img src="https://i.ibb.co.com/pjpQMdfn/IMG-99809493-ac56-4af8-a96f-01560346b76b.png" alt="Dede Firmansyah, S.Pd." class="w-16 h-16 rounded-2xl object-cover object-top shrink-0 border-2 border-slate-200">
+                            <div>
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-navy-800">Waka Kurikulum</span>
+                                <h4 class="font-bold text-navy-900 text-sm">Dede Firmansyah, S.Pd.</h4>
+                            </div>
+                        </div>
+
+                        <!-- Card Pimpinan 3 -->
+                        <div class="bg-slate-50 hover:bg-white rounded-2xl p-5 border border-slate-200/80 hover:shadow-soft transition-all flex items-center gap-4">
+                            <img src="https://i.ibb.co.com/pjpQMdfn/IMG-99809493-ac56-4af8-a96f-01560346b76b.png" alt="Muhamad Solihin, S.Kom." class="w-16 h-16 rounded-2xl object-cover object-top shrink-0 border-2 border-slate-200">
+                            <div>
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-navy-800">Waka Kesiswaan</span>
+                                <h4 class="font-bold text-navy-900 text-sm">Muhamad Solihin, S.Kom.</h4>
+                            </div>
+                        </div>
+
+                        <!-- Card Pimpinan 4 -->
+                        <div class="bg-slate-50 hover:bg-white rounded-2xl p-5 border border-slate-200/80 hover:shadow-soft transition-all flex items-center gap-4">
+                            <img src="https://i.ibb.co.com/pjpQMdfn/IMG-99809493-ac56-4af8-a96f-01560346b76b.png" alt="Ira Fitria, S.Pd." class="w-16 h-16 rounded-2xl object-cover object-top shrink-0 border-2 border-slate-200">
+                            <div>
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-navy-800">Waka Humas</span>
+                                <h4 class="font-bold text-navy-900 text-sm">Ira Fitria, S.Pd.</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- 4. BAGIAN PROGRAM KEAHLIAN (TJKT & MPLB)                              -->
+        <!-- ===================================================================== -->
+        <section id="jurusan" class="py-16 sm:py-24 bg-slate-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+               
+                <!-- Header Section -->
+                <div class="text-center max-w-3xl mx-auto space-y-3 reveal">
+                    <span class="text-xs font-bold uppercase tracking-widest text-gold-600">Kompetensi Kejuruan</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900">Program Keahlian Unggulan</h2>
+                    <p class="text-slate-600 text-sm sm:text-base">
+                        Dua program keahlian strategis yang dirancang untuk membekali siswa dengan keterampilan digital dan profesional siap kerja.
+                    </p>
+                </div>
+
+                <!-- Grid 2 Jurusan Utama -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 reveal">
+                   
+                    <!-- JURUSAN 1: TJKT -->
+                    <div class="bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-soft hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+                        <div>
+                            <div class="relative h-60 overflow-hidden">
+                                <img
+                                    src="https://i.ibb.co.com/4gfs7DmH/1000308328-jpg.png"
+                                    alt="Teknik Jaringan Komputer dan Telekomunikasi"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                >
+                                <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/30 to-transparent"></div>
+                                <div class="absolute top-4 left-4">
+                                    <span class="px-3.5 py-1.5 rounded-xl bg-navy-900/90 text-gold-400 text-xs font-extrabold tracking-wider border border-gold-500/30">
+                                        TJKT
+                                    </span>
+                                </div>
+                                <div class="absolute bottom-4 left-6 right-6 text-white">
+                                    <h3 class="text-xl sm:text-2xl font-bold leading-snug">
+                                        Teknik Jaringan Komputer dan Telekomunikasi
+                                    </h3>
+                                </div>
+                            </div>
+
+                            <div class="p-6 sm:p-8 space-y-5">
+                                <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                                    Mempelajari perancangan, instalasi, konfigurasi, hingga pemeliharaan infrastruktur jaringan komputer, server, fiber optik, keamanan siber dasar, dan sistem telekomunikasi modern.
+                                </p>
+
+                                <!-- Materi Utama -->
+                                <div class="space-y-2.5">
+                                    <p class="text-xs font-bold uppercase tracking-wider text-navy-900">Kompetensi yang Dipelajari:</p>
+                                    <div class="flex flex-wrap gap-2">
+                                        <span class="px-3 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">Administrasi Sistem Jaringan</span>
+                                        <span class="px-3 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">MikroTik & Routing</span>
+                                        <span class="px-3 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">Instalasi Fiber Optik</span>
+                                        <span class="px-3 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">Cloud & Server</span>
+                                        <span class="px-3 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">Perakitan & Troubleshooting PC</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="px-6 sm:px-8 pb-6 sm:pb-8 pt-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div class="text-xs">
+                                <span class="text-slate-500 block">Ketua Program Keahlian:</span>
+                                <span class="font-bold text-navy-900">Adi Krisman Permana, S.Sos.</span>
+                            </div>
+                            <button onclick="openJurusanDetail('tjkt')" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer">
+                                <span>Detail & Prospek Karir</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- JURUSAN 2: MPLB -->
+                    <div class="bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-soft hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+                        <div>
+                            <div class="relative h-60 overflow-hidden">
+                                <img
+                                    src="https://i.ibb.co.com/7dRyNG6B/1000308331-jpg-1.png"
+                                    alt="Manajemen Perkantoran dan Layanan Bisnis"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                >
+                                <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/30 to-transparent"></div>
+                                <div class="absolute top-4 left-4">
+                                    <span class="px-3.5 py-1.5 rounded-xl bg-gold-500 text-navy-950 text-xs font-extrabold tracking-wider">
+                                        MPLB
+                                    </span>
+                                </div>
+                                <div class="absolute bottom-4 left-6 right-6 text-white">
+                                    <h3 class="text-xl sm:text-2xl font-bold leading-snug">
+                                        Manajemen Perkantoran dan Layanan Bisnis
+                                    </h3>
+                                </div>
+                            </div>
+
+                            <div class="p-6 sm:p-8 space-y-5">
+                                <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                                    Membekali peserta didik dengan keahlian tata kelola administrasi perkantoran digital, kearsipan elektronik, korespondensi bisnis profesional, pelayanan pelanggan prima, dan kewirausahaan.
+                                </p>
+
+                                <!-- Materi Utama -->
+                                <div class="space-y-2.5">
+                                    <p class="text-xs font-bold uppercase tracking-wider text-navy-900">Kompetensi yang Dipelajari:</p>
+                                    <div class="flex flex-wrap gap-2">
+                                        <span class="px-3 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">Otomatisasi Perkantoran</span>
+                                        <span class="px-3 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">Kearsipan Digital</span>
+                                        <span class="px-3 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">Korespondensi & Humas</span>
+                                        <span class="px-3 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">Layanan Pelanggan Prima</span>
+                                        <span class="px-3 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">Administrasi Keuangan</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="px-6 sm:px-8 pb-6 sm:pb-8 pt-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div class="text-xs">
+                                <span class="text-slate-500 block">Ketua Program Keahlian:</span>
+                                <span class="font-bold text-navy-900">Abdul Rizal Maulana, S.H.</span>
+                            </div>
+                            <button onclick="openJurusanDetail('mplb')" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer">
+                                <span>Detail & Prospek Karir</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- 5. BAGIAN FASILITAS SEKOLAH (INFORMASI & FOTO FASILITAS)              -->
+        <!-- ===================================================================== -->
+        <section id="fasilitas" class="py-16 sm:py-24 bg-white border-t border-slate-200/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+               
+                <!-- Header Section -->
+                <div class="text-center max-w-3xl mx-auto space-y-3 reveal">
+                    <span class="text-xs font-bold uppercase tracking-widest text-gold-600">Sarana & Prasarana</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900">Fasilitas Penunjang Pembelajaran</h2>
+                    <p class="text-slate-600 text-sm sm:text-base">
+                        Lingkungan belajar yang kondusif dengan fasilitas praktik kejuruan, ruang kelas nyaman, serta sarana pembinaan ibadah dan bakat siswa.
+                    </p>
+                </div>
+
+                <!-- Grid 6 Fasilitas Sekolah -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 reveal">
+                   
+                    <!-- Fasilitas 1 -->
+                    <div class="bg-slate-50 rounded-3xl overflow-hidden border border-slate-200/70 group hover:shadow-soft transition-all">
+                        <div class="h-48 overflow-hidden relative">
+                            <img src="https://i.ibb.co.com/7ddxdkWv/IMG-20261214-WA0028.jpg" alt="Laboratorium Komputer & Jaringan TJKT" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-navy-900/85 text-gold-400 text-xs font-semibold backdrop-blur-sm">Praktik TJKT</span>
+                        </div>
+                        <div class="p-6 space-y-2">
+                            <h3 class="text-lg font-bold text-navy-900">Lab Komputer & Jaringan</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Dilengkapi perangkat komputer praktikum, perangkat router/switch jaringan, serta peralatan instalasi fiber optik untuk menunjang kompetensi siswa TJKT.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Fasilitas 2 -->
+                    <div class="bg-slate-50 rounded-3xl overflow-hidden border border-slate-200/70 group hover:shadow-soft transition-all">
+                        <div class="h-48 overflow-hidden relative">
+                            <img src="https://i.ibb.co.com/0RxKvHdT/IMG-10ffb727-292b-416e-8330-af2ab4cea7a7.webp" alt="Lab Simulasi Perkantoran MPLB" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-gold-500 text-navy-950 text-xs font-bold">Praktik MPLB</span>
+                        </div>
+                        <div class="p-6 space-y-2">
+                            <h3 class="text-lg font-bold text-navy-900">Lab Perkantoran & Simulasi Bisnis</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Ruang praktik tata kelola administrasi modern, mesin kantor, sistem kearsipan, dan simulasi pelayanan pelanggan profesional.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Fasilitas 3 -->
+                    <div class="bg-slate-50 rounded-3xl overflow-hidden border border-slate-200/70 group hover:shadow-soft transition-all">
+                        <div class="h-48 overflow-hidden relative">
+                            <img src="https://i.ibb.co.com/XP59156/IMG-20261214-WA0025.jpg" alt="Ruang Kelas Nyaman" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-navy-900/85 text-white text-xs font-semibold backdrop-blur-sm">Akademik</span>
+                        </div>
+                        <div class="p-6 space-y-2">
+                            <h3 class="text-lg font-bold text-navy-900">Ruang Kelas Nyaman & Multimedia</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Ruang belajar bersih dengan pencahayaan alami yang baik serta dukungan proyektor pembelajaran interaktif.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Fasilitas 4 -->
+                    <div class="bg-slate-50 rounded-3xl overflow-hidden border border-slate-200/70 group hover:shadow-soft transition-all">
+                        <div class="h-48 overflow-hidden relative">
+                            <img src="https://i.ibb.co.com/tM6D4sFT/IMG-20261214-WA0021.jpg" alt="Ruang kesenian sanggar" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-navy-900/85 text-white text-xs font-semibold backdrop-blur-sm">Kesenian</span>
+                        </div>
+                        <div class="p-6 space-y-2">
+                            <h3 class="text-lg font-bold text-navy-900">Ruang seni sanggar</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Koleksi kesenian, alat musik tradisional hingga modern.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Fasilitas 5 -->
+                    <div class="bg-slate-50 rounded-3xl overflow-hidden border border-slate-200/70 group hover:shadow-soft transition-all">
+                        <div class="h-48 overflow-hidden relative">
+                            <img src="https://i.ibb.co.com/TBPYcKnM/IMG-20261214-WA0030.jpg" alt="Sarana Ibadah Mushola Sekolah" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-gold-500 text-navy-950 text-xs font-bold">Karakter</span>
+                        </div>
+                        <div class="p-6 space-y-2">
+                            <h3 class="text-lg font-bold text-navy-900">Mushola & Pembinaan Ibadah</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Pusat kegiatan shalat berjamaah, tadarus Al-Qur’an, dan kajian keislaman guna mewujudkan lulusan berakhlakul karimah.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Fasilitas 6 -->
+                    <div class="bg-slate-50 rounded-3xl overflow-hidden border border-slate-200/70 group hover:shadow-soft transition-all">
+                        <div class="h-48 overflow-hidden relative">
+                            <img src="https://i.ibb.co.com/fYRYZ0ry/IMG-20261214-WA0031.jpg" alt="Lapangan Olahraga & Ekstrakurikuler" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-navy-900/85 text-white text-xs font-semibold backdrop-blur-sm">Ekstrakurikuler</span>
+                        </div>
+                        <div class="p-6 space-y-2">
+                            <h3 class="text-lg font-bold text-navy-900">Lapangan Olahraga & Ekstrakurikuler</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Area kegiatan futsal, bola voli, kepramukaan, sanggar seni, serta klub IT dan Bahasa Inggris untuk pengembangan minat bakat.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- 6. BAGIAN GALERI: KEGIATAN SEKOLAH & DOKUMENTASI AKTIVITAS SISWA      -->
+        <!-- ===================================================================== -->
+        <section id="galeri" class="py-16 sm:py-24 bg-slate-50 border-t border-slate-200/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+               
+                <!-- Header & Filter Kategori Galeri -->
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 reveal">
+                    <div class="space-y-2">
+                        <span class="text-xs font-bold uppercase tracking-widest text-gold-600">Dokumentasi Visual</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900">Galeri Kegiatan & Aktivitas Siswa</h2>
+                        <p class="text-slate-600 text-sm sm:text-base max-w-xl">
+                            Potret semangat belajar, praktik kejuruan, dan kegiatan pengembangan karakter peserta didik SMKS Bina Anak Bangsa.
+                        </p>
+                    </div>
+
+                    <!-- Tombol Filter -->
+                    <div class="flex flex-wrap gap-2" role="group" aria-label="Filter Galeri">
+                        <button onclick="filterGallery('all', this)" class="gallery-filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-navy-900 text-white shadow-sm transition-all cursor-pointer">
+                            Semua
+                        </button>
+                        <button onclick="filterGallery('praktik', this)" class="gallery-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition-all cursor-pointer">
+                            Praktik Kejuruan
+                        </button>
+                        <button onclick="filterGallery('kegiatan', this)" class="gallery-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition-all cursor-pointer">
+                            Kegiatan Sekolah
+                        </button>
+                        <button onclick="filterGallery('ekskul', this)" class="gallery-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition-all cursor-pointer">
+                            Ekstrakurikuler
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Grid Foto Galeri (Klik untuk Lightbox) -->
+                <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+                   
+                    <!-- Item 1 -->
+                    <div data-category="praktik" onclick="openLightbox(this)" class="gallery-item group relative rounded-2xl overflow-hidden bg-navy-900 aspect-[4/3] cursor-pointer shadow-card">
+                        <img src="https://i.ibb.co.com/tMY6fv7N/IMG-20261214-WA0030.jpg" alt="Praktikum Jaringan & Konfigurasi Server TJKT" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 opacity-95">
+                        <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/20 to-transparent opacity-85 group-hover:opacity-95 transition-opacity"></div>
+                        <div class="absolute bottom-4 left-4 right-4 text-white">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-gold-400">Praktik Kejuruan • TJKT</span>
+                            <h3 class="font-bold text-base mt-0.5">Praktikum Konfigurasi Iot TKJ</h3>
+                        </div>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div data-category="kegiatan" onclick="openLightbox(this)" class="gallery-item group relative rounded-2xl overflow-hidden bg-navy-900 aspect-[4/3] cursor-pointer shadow-card">
+                        <img src="https://i.ibb.co.com/9kppc124/IMG-20261214-WA0019.jpg" alt="Teacher day" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 opacity-95">
+                        <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/20 to-transparent opacity-85 group-hover:opacity-95 transition-opacity"></div>
+                        <div class="absolute bottom-4 left-4 right-4 text-white">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-gold-400">Kegiatan Sekolah</span>
+                            <h3 class="font-bold text-base mt-0.5">Memperingati Hari Guru Nasional</h3>
+                        </div>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div data-category="kegiatan" onclick="openLightbox(this)" class="gallery-item group relative rounded-2xl overflow-hidden bg-navy-900 aspect-[4/3] cursor-pointer shadow-card">
+                        <img src="https://i.ibb.co.com/XMwdGmW/IMG-20261214-WA0029.jpg" alt="Kegiatan Sosialisasi Mahasiswa" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 opacity-95">
+                        <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/20 to-transparent opacity-85 group-hover:opacity-95 transition-opacity"></div>
+                        <div class="absolute bottom-4 left-4 right-4 text-white">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-gold-400">Kegiatan Sekolah</span>
+                            <h3 class="font-bold text-base mt-0.5">Kegiatan Sosialisasi pembuatan Cv Mahasiswa Universitas Pakuan</h3>
+                        </div>
+                    </div>
+
+                    <!-- Item 4 -->
+                    <div data-category="ekskul" onclick="openLightbox(this)" class="gallery-item group relative rounded-2xl overflow-hidden bg-navy-900 aspect-[4/3] cursor-pointer shadow-card">
+                        <img src="https://i.ibb.co.com/m515jjBL/IMG-20261214-WA0017.jpg" alt="Kegiatan Kepramukaan & Kepemimpinan Siswa" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 opacity-95">
+                        <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/20 to-transparent opacity-85 group-hover:opacity-95 transition-opacity"></div>
+                        <div class="absolute bottom-4 left-4 right-4 text-white">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-gold-400">Ekstrakurikuler</span>
+                            <h3 class="font-bold text-base mt-0.5">Gerakan Pramuka & Latihan Kepemimpinan</h3>
+                        </div>
+                    </div>
+
+                    <!-- Item 5 -->
+                    <div data-category="kegiatan" onclick="openLightbox(this)" class="gallery-item group relative rounded-2xl overflow-hidden bg-navy-900 aspect-[4/3] cursor-pointer shadow-card">
+                        <img src="https://i.ibb.co.com/sdWTQybk/IMG-20261214-WA0017.jpg" alt="Penyambutan peserta didik baru" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 opacity-95">
+                        <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/20 to-transparent opacity-85 group-hover:opacity-95 transition-opacity"></div>
+                        <div class="absolute bottom-4 left-4 right-4 text-white">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-gold-400">Kegiatan Sekolah</span>
+                            <h3 class="font-bold text-base mt-0.5">Penyambutan Peserta Didik Baru</h3>
+                        </div>
+                    </div>
+
+                    <!-- Item 6 -->
+                    <div data-category="ekskul" onclick="openLightbox(this)" class="gallery-item group relative rounded-2xl overflow-hidden bg-navy-900 aspect-[4/3] cursor-pointer shadow-card">
+                        <img src="https://i.ibb.co.com/b5f6hjXW/Screenshot-20261214-203554-Instagram.png" alt="Eskul Kesenian" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 opacity-95">
+                        <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/20 to-transparent opacity-85 group-hover:opacity-95 transition-opacity"></div>
+                        <div class="absolute bottom-4 left-4 right-4 text-white">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-gold-400">Ekstrakurikuler</span>
+                            <h3 class="font-bold text-base mt-0.5">Ekstrakurikuler Kesenian sanggar</h3>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- 7. BAGIAN KONTAK & INFORMASI LOKASI SEKOLAH                           -->
+        <!-- ===================================================================== -->
+        <section id="kontak" class="py-16 sm:py-24 bg-white border-t border-slate-200/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+               
+                <!-- Header Section -->
+                <div class="text-center max-w-3xl mx-auto space-y-3 reveal">
+                    <span class="text-xs font-bold uppercase tracking-widest text-gold-600">Hubungi Kami</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900">Kontak & Informasi Lokasi Sekolah</h2>
+                    <p class="text-slate-600 text-sm sm:text-base">
+                        Silakan hubungi kami untuk informasi pendaftaran peserta didik baru, kerja sama industri, maupun kunjungan ke kampus SMKS Bina Anak Bangsa.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start reveal">
+                   
+                    <!-- Informasi Alamat, Kontak & Peta Lokasi -->
+                    <div class="lg:col-span-6 space-y-6">
+                        <div class="bg-slate-50 rounded-3xl p-6 sm:p-8 border border-slate-200/80 space-y-6">
+                           
+                            <!-- Alamat Sekolah -->
+                            <div class="flex items-start gap-4">
+                                <div class="w-11 h-11 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-navy-900 text-base">Alamat Sekolah</h3>
+                                    <p class="text-sm text-slate-600 mt-1 leading-relaxed">
+                                        Jl. Desa Kertajaya-Cihaur, Rt.006 Rw.002 Des. Kertajaya, Kec. Simpenan, Kab. Sukabumi, Provinsi Jawa Barat
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Nomor Telepon / Email (Dapat disesuaikan oleh siswa) -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-slate-200/70">
+                                <div class="flex items-start gap-3">
+                                    <div class="w-10 h-10 rounded-xl bg-gold-500/15 text-gold-600 flex items-center justify-center shrink-0">
+                                        <i class="fa-solid fa-phone"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-navy-900 text-sm">Telepon / WhatsApp</h4>
+                                        <a href="tel:+6285860891334" class="text-sm text-slate-600 hover:text-gold-600 transition-colors block mt-0.5">
+                                            +62 858-6089-1334
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-3">
+                                    <div class="w-10 h-10 rounded-xl bg-gold-500/15 text-gold-600 flex items-center justify-center shrink-0">
+                                        <i class="fa-solid fa-envelope"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-navy-900 text-sm">Email Resmi</h4>
+                                        <a href="mailto: rendipebrian346@gmail.com" class="text-sm text-slate-600 hover:text-gold-600 transition-colors block mt-0.5 break-all">
+                                            rendipebrian346@gmail.com
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Jam Operasional -->
+                            <div class="flex items-start gap-4 pt-2 border-t border-slate-200/70">
+                                <div class="w-10 h-10 rounded-xl bg-navy-900/10 text-navy-900 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-clock"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-navy-900 text-sm">Jam Pelayanan Sekolah</h4>
+                                    <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+                                        Senin – Sabtu: 07.00 – 15.00 WIB
+                                    </p>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- Peta Lokasi Interaktif (Simpenan, Sukabumi) -->
+                        <div class="rounded-3xl overflow-hidden border border-slate-200 shadow-card bg-slate-100">
+                            <iframe
+                                title="Peta Lokasi SMKS Bina Anak Bangsa Simpenan Sukabumi"
+                                src="https://www.openstreetmap.org/export/embed.html?bbox=106.5150%2C-7.0350%2C106.5750%2C-6.9850&amp;layer=mapnik&amp;marker=-7.0100%2C106.5450"
+                                class="w-full h-60 border-0"
+                                loading="lazy">
+                            </iframe>
+                            <div class="bg-white px-5 py-3 flex items-center justify-between text-xs border-t border-slate-100">
+                                <span class="text-slate-600 font-medium"><i class="fa-solid fa-map-pin text-gold-600 mr-1.5"></i> Desa Kertajaya, Kec. Simpenan, Sukabumi</span>
+                                <a href="https://maps.google.com/?q=SMK+Bina+Anak+Bangsa+Simpenan+Sukabumi" target="_blank" rel="noopener noreferrer" class="font-bold text-navy-800 hover:text-gold-600">
+                                    Buka Google Maps <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Formulir Kirim Pesan Interaktif -->
+                    <div class="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-9 border border-slate-200 shadow-soft">
+                        <h3 class="text-xl font-bold text-navy-900">Kirim Pesan atau Pertanyaan</h3>
+                        <p class="text-sm text-slate-500 mt-1 mb-6">
+                            Isi formulir di bawah ini, tim tata usaha SMKS Bina Anak Bangsa akan segera merespons pesan Anda.
+                        </p>
+
+                        <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
+                            <div>
+                                <label for="nama" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Nama Lengkap</label>
+                                <input type="text" id="nama" required placeholder="Masukkan nama lengkap Anda" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-navy-800 focus:ring-2 focus:ring-navy-800/15 outline-none text-sm transition-all">
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="kontak-pengirim" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">No. WhatsApp / Email</label>
+                                    <input type="text" id="kontak-pengirim" required placeholder="Contoh: 0812xxxx / email@domain.com" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-navy-800 focus:ring-2 focus:ring-navy-800/15 outline-none text-sm transition-all">
+                                </div>
+                                <div>
+                                    <label for="keperluan" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Keperluan</label>
+                                    <select id="keperluan" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-navy-800 focus:ring-2 focus:ring-navy-800/15 outline-none text-sm bg-white transition-all">
+                                        <option value="Informasi PPDB">Informasi Pendaftaran (PPDB)</option>
+                                        <option value="Informasi Jurusan">Konsultasi Program Keahlian</option>
+                                        <option value="Kerja Sama Industri">Kerja Sama Industri / PKL</option>
+                                        <option value="Lainnya">Pertanyaan Umum Lainnya</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="pesan" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Isi Pesan</label>
+                                <textarea id="pesan" rows="4" required placeholder="Tuliskan pertanyaan atau pesan Anda secara jelas..." class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-navy-800 focus:ring-2 focus:ring-navy-800/15 outline-none text-sm transition-all"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer">
+                                <i class="fa-solid fa-paper-plane text-gold-400"></i>
+                                <span>Kirim Pesan Sekarang</span>
+                            </button>
+                        </form>
+
+                        <!-- Notifikasi Sukses Pengiriman Form -->
+                        <div id="contact-success" class="hidden mt-5 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-emerald-600 text-lg mt-0.5"></i>
+                            <div>
+                                <p class="font-bold">Pesan Berhasil Terkirim!</p>
+                                <p class="text-xs mt-0.5 text-emerald-700">Terima kasih telah menghubungi SMKS Bina Anak Bangsa. Kami akan segera menindaklanjuti pesan Anda.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- 8. FOOTER MODERN & ELEGAN                                             -->
+    <!-- ===================================================================== -->
+    <footer class="bg-navy-950 text-slate-300 pt-14 pb-8 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+               
+                <!-- Kolom Brand Footer -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-navy-800 p-1.5 flex items-center justify-center border border-gold-500/40">
+                            <svg viewBox="0 0 64 64" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M32 4L8 14V30C8 45.5 18.2 58.6 32 62C45.8 58.6 56 45.5 56 30V14L32 4Z" fill="#0F172A" stroke="#F59E0B" stroke-width="3"/>
+                                <path d="M32 11L34.2 16.5L40 17L35.6 20.8L37 26.5L32 23.4L27 26.5L28.4 20.8L24 17L29.8 16.5L32 11Z" fill="#FBBF24"/>
+                                <path d="M18 33C22.5 31.5 27.5 32.5 32 35C36.5 32.5 41.5 31.5 46 33V45C41.5 43.5 36.5 44.5 32 47C27.5 44.5 22.5 43.5 18 45V33Z" fill="#FFFFFF"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="font-extrabold text-white text-base">SMKS BINA ANAK BANGSA</p>
+                            <p class="text-[11px] text-gold-400">Yayasan Jayanti Bina Anak Bangsa</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed max-w-md">
+                        Lembaga pendidikan menengah kejuruan yang berkomitmen mewujudkan pemerataan pendidikan berkualitas dan mencetak lulusan berakhlakul karimah sejak tahun 2006.
+                    </p>
+                    <div class="flex items-center gap-3 pt-1">
+                        <a href="https://smkbiansa.com/" target="_blank" rel="noopener noreferrer" aria-label="Website Resmi" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-gold-500 hover:text-navy-950 flex items-center justify-center transition-colors">
+                            <i class="fa-solid fa-globe text-sm"></i>
+                        </a>
+                        <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram Sekolah" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-gold-500 hover:text-navy-950 flex items-center justify-center transition-colors">
+                            <i class="fa-brands fa-instagram text-sm"></i>
+                        </a>
+                        <a href="#kontak" aria-label="Email Sekolah" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-gold-500 hover:text-navy-950 flex items-center justify-center transition-colors">
+                            <i class="fa-solid fa-envelope text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Tautan Cepat -->
+                <div class="lg:col-span-3 space-y-3">
+                    <h4 class="text-sm font-bold uppercase tracking-wider text-white">Navigasi Cepat</h4>
+                    <ul class="space-y-2 text-sm text-slate-400">
+                        <li><a href="#beranda" class="hover:text-gold-400 transition-colors">Beranda</a></li>
+                        <li><a href="#profil" class="hover:text-gold-400 transition-colors">Sejarah & Visi Misi</a></li>
+                        <li><a href="#jurusan" class="hover:text-gold-400 transition-colors">Program Keahlian</a></li>
+                        <li><a href="#fasilitas" class="hover:text-gold-400 transition-colors">Fasilitas Sekolah</a></li>
+                        <li><a href="#galeri" class="hover:text-gold-400 transition-colors">Galeri Kegiatan</a></li>
+                    </ul>
+                </div>
+
+                <!-- Program Keahlian Footer -->
+                <div class="lg:col-span-4 space-y-3">
+                    <h4 class="text-sm font-bold uppercase tracking-wider text-white">Program Keahlian</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li>
+                            <button onclick="openJurusanDetail('tjkt')" class="text-left hover:text-gold-400 transition-colors cursor-pointer">
+                                • Teknik Jaringan Komputer & Telekomunikasi (TJKT)
+                            </button>
+                        </li>
+                        <li>
+                            <button onclick="openJurusanDetail('mplb')" class="text-left hover:text-gold-400 transition-colors cursor-pointer">
+                                • Manajemen Perkantoran & Layanan Bisnis (MPLB)
+                            </button>
+                        </li>
+                    </ul>
+                    <div class="pt-2">
+                        <p class="text-xs text-slate-500">Jl. Desa Kertajaya-Cihaur, Kec. Simpenan, Kab. Sukabumi</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>&copy; 2026 SMKS Bina Anak Bangsa (SMK Biansa). Hak Cipta Dilindungi.</p>
+                <p>Berdiri Sejak 2006 • NPSN 20252618</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL INTERAKTIF (DETAIL JURUSAN, INFO PPDB & LIGHTBOX GALERI)        -->
+    <!-- ===================================================================== -->
+
+    <!-- 1. Modal Detail Program Keahlian -->
+    <div id="modal-jurusan" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-950/75 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative animate-fade-in">
+            <button onclick="closeModal('modal-jurusan')" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition-colors cursor-pointer" aria-label="Tutup">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="modal-jurusan-content" class="space-y-5">
+                <!-- Diisi secara dinamis melalui JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Modal Info PPDB -->
+    <div id="modal-ppdb" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-950/75 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative">
+            <button onclick="closeModal('modal-ppdb')" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition-colors cursor-pointer" aria-label="Tutup">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="space-y-4">
+                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/15 text-gold-600 text-xs font-bold">
+                    <i class="fa-solid fa-graduation-cap"></i> Penerimaan Peserta Didik Baru
+                </span>
+                <h3 class="font-serif text-2xl font-bold text-navy-900">Bergabung Bersama SMKS Bina Anak Bangsa</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    Dapatkan pendidikan kejuruan yang dekat, terjangkau, dan berorientasi akhlakul karimah pada pilihan program keahlian:
+                </p>
+                <ul class="space-y-2 text-sm text-slate-700 bg-slate-50 p-4 rounded-2xl border border-slate-200/70">
+                    <li class="flex items-center gap-2 font-semibold"><i class="fa-solid fa-circle-check text-gold-600"></i> Teknik Jaringan Komputer & Telekomunikasi (TJKT)</li>
+                    <li class="flex items-center gap-2 font-semibold"><i class="fa-solid fa-circle-check text-gold-600"></i> Manajemen Perkantoran & Layanan Bisnis (MPLB)</li>
+                </ul>
+                <div class="pt-2 flex flex-col sm:flex-row gap-3">
+                    <a href="#kontak" onclick="closeModal('modal-ppdb')" class="flex-1 py-3 px-4 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-bold text-center transition-colors">
+                        Hubungi Panitia PPDB
+                    </a>
+                    <button onclick="closeModal('modal-ppdb')" class="py-3 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold cursor-pointer">
+                        Tutup
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Modal Lightbox Galeri -->
+    <div id="modal-lightbox" onclick="closeModal('modal-lightbox')" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-950/90 backdrop-blur-md">
+        <div onclick="event.stopPropagation()" class="max-w-4xl w-full bg-navy-900 rounded-3xl overflow-hidden border border-white/15 shadow-2xl relative">
+            <button onclick="closeModal('modal-lightbox')" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-navy-950/80 hover:bg-gold-500 text-white hover:text-navy-950 flex items-center justify-center transition-colors cursor-pointer" aria-label="Tutup Foto">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <img id="lightbox-img" src="" alt="Preview Galeri" class="w-full max-h-[75vh] object-contain bg-black">
+            <div class="p-5 bg-navy-900 text-white">
+                <p id="lightbox-cat" class="text-xs font-bold uppercase tracking-wider text-gold-400"></p>
+                <h4 id="lightbox-title" class="text-lg font-bold mt-0.5"></h4>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT INTERAKTIF: NAVIGASI SCROLLSPY, FILTER GALERI, & MODAL     -->
+    <!-- ===================================================================== -->
+    <script>
+        // 1. Toggle Menu Navigasi Mobile
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuIcon = document.getElementById('mobile-menu-icon');
+
+        function toggleMobileMenu() {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            if (isHidden) {
+                mobileMenu.classList.remove('hidden');
+                mobileMenuIcon.classList.replace('fa-bars', 'fa-xmark');
+            } else {
+                mobileMenu.classList.add('hidden');
+                mobileMenuIcon.classList.replace('fa-xmark', 'fa-bars');
+            }
+        }
+
+        mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+
+        // Tutup menu mobile otomatis saat tautan diklik
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenuIcon.classList.replace('fa-xmark', 'fa-bars');
+            });
+        });
+
+        // 2. Scrollspy Navigasi Aktif & Animasi Reveal saat Scroll
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const revealElements = document.querySelectorAll('.reveal');
+
+        function handleScroll() {
+            const scrollY = window.scrollY;
+
+            // Update active link pada navbar
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 130;
+                const sectionHeight = section.offsetHeight;
+                const sectionId = section.getAttribute('id');
+
+                if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === `#${sectionId}`) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+
+            // Animasi muncul halus elemen .reveal
+            revealElements.forEach(el => {
+                const windowHeight = window.innerHeight;
+                const elementTop = el.getBoundingClientRect().top;
+                if (elementTop < windowHeight - 80) {
+                    el.classList.add('visible');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', handleScroll);
+        window.addEventListener('load', handleScroll);
+
+        // 3. Filter Kategori Galeri
+        function filterGallery(category, btnElement) {
+            // Update tampilan tombol aktif
+            document.querySelectorAll('.gallery-filter-btn').forEach(btn => {
+                btn.classList.remove('bg-navy-900', 'text-white', 'shadow-sm');
+                btn.classList.add('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+            });
+            btnElement.classList.remove('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+            btnElement.classList.add('bg-navy-900', 'text-white', 'shadow-sm');
+
+            // Tampilkan/sembunyikan kartu galeri sesuai kategori
+            const items = document.querySelectorAll('.gallery-item');
+            items.forEach(item => {
+                if (category === 'all' || item.getAttribute('data-category') === category) {
+                    item.classList.remove('hidden');
+                } else {
+                    item.classList.add('hidden');
+                }
+            });
+        }
+
+        // 4. Lightbox Modal untuk Galeri
+        function openLightbox(cardElement) {
+            const img = cardElement.querySelector('img').src;
+            const cat = cardElement.querySelector('span').textContent;
+            const title = cardElement.querySelector('h3').textContent;
+
+            document.getElementById('lightbox-img').src = img;
+            document.getElementById('lightbox-cat').textContent = cat;
+            document.getElementById('lightbox-title').textContent = title;
+            openModal('modal-lightbox');
+        }
+
+        // 5. Detail Program Keahlian (Modal Dinamis)
+        const dataJurusan = {
+            tjkt: {
+                badge: 'TJKT • Teknologi Informasi',
+                title: 'Teknik Jaringan Komputer dan Telekomunikasi',
+                kaprog: 'Adi Krisman Permana, S.Sos.',
+                desc: 'Program keahlian yang mempersiapkan tenaga teknis profesional di bidang infrastruktur jaringan komputer, server, internet service provider (ISP), dan sistem telekomunikasi.',
+                karir: [
+                    'Network Administrator & IT Support Specialist',
+                    'Teknisi Jaringan Fiber Optik & Infrastruktur ISP',
+                    'System & Cloud Server Administrator',
+                    'Wirausaha Jasa Instalasi Jaringan & Layanan Komputer'
+                ]
+            },
+            mplb: {
+                badge: 'MPLB • Bisnis & Manajemen',
+                title: 'Manajemen Perkantoran dan Layanan Bisnis',
+                kaprog: 'Abdul Rizal Maulana, S.H.',
+                desc: 'Program keahlian yang membentuk tenaga administrasi perkantoran modern yang cakap teknologi digital, komunikatif, teliti dalam pengelolaan arsip, serta berorientasi pelayanan prima.',
+                karir: [
+                    'Staf Administrasi Perkantoran & Sekretaris Eksekutif',
+                    'Customer Service & Layanan Pelanggan Korporat',
+                    'Staf Kearsipan Digital & Pengelola Data Bisnis',
+                    'Wirausaha Bidang Jasa Administrasi & Bisnis Retail'
+                ]
+            }
+        };
+
+        function openJurusanDetail(kode) {
+            const item = dataJurusan[kode];
+            if (!item) return;
+
+            const container = document.getElementById('modal-jurusan-content');
+            container.innerHTML = `
+                <span class="inline-block px-3 py-1 rounded-full bg-gold-500/15 text-gold-600 text-xs font-bold">${item.badge}</span>
+                <h3 class="font-serif text-2xl font-bold text-navy-900">${item.title}</h3>
+                <p class="text-xs text-slate-500">Ketua Program Keahlian: <strong class="text-navy-900">${item.kaprog}</strong></p>
+                <p class="text-sm text-slate-600 leading-relaxed">${item.desc}</p>
+                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/80 space-y-2">
+                    <p class="text-xs font-bold uppercase tracking-wider text-navy-900">Prospek Karir Lulusan:</p>
+                    <ul class="space-y-1.5 text-sm text-slate-700">
+                        ${item.karir.map(k => `<li class="flex items-center gap-2"><i class="fa-solid fa-check text-gold-600 text-xs"></i><span>${k}</span></li>`).join('')}
+                    </ul>
+                </div>
+                <div class="pt-2 flex justify-end">
+                    <a href="#kontak" onclick="closeModal('modal-jurusan')" class="px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-semibold transition-colors">
+                        Tanya Pendaftaran Jurusan Ini
+                    </a>
+                </div>
+            `;
+            openModal('modal-jurusan');
+        }
+
+        // Helper Buka & Tutup Modal
+        function openModal(id) {
+            const modal = document.getElementById(id);
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        // 6. Penanganan Formulir Kontak
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            const form = document.getElementById('contact-form');
+            const successBox = document.getElementById('contact-success');
+
+            successBox.classList.remove('hidden');
+            form.reset();
+
+            setTimeout(() => {
+                successBox.classList.add('hidden');
+            }, 6000);
+        }
+    </script>
+</body>
+</html>
+``` 
